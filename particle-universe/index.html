@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="粒子宇宙 Particle Universe —— 18 个原生 Canvas 互动动画场景合集" />
+  <title>粒子宇宙 · Particle Universe</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="ui-root"></div>
+
+  <!-- 核心引擎(顺序敏感) -->
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/math.js"></script>
+  <script src="js/core/random.js"></script>
+  <script src="js/core/easing.js"></script>
+  <script src="js/core/color.js"></script>
+  <script src="js/core/noise.js"></script>
+  <script src="js/core/particle.js"></script>
+  <script src="js/core/input.js"></script>
+  <script src="js/core/stars.js"></script>
+  <script src="js/core/scene.js"></script>
+  <script src="js/core/scene-manager.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/engine.js"></script>
+
+  <!-- 场景(加载顺序即播放顺序) -->
+  <script src="js/scenes/galaxy.js"></script>
+  <script src="js/scenes/warp.js"></script>
+  <script src="js/scenes/meteors.js"></script>
+  <script src="js/scenes/aurora.js"></script>
+  <script src="js/scenes/fireworks.js"></script>
+  <script src="js/scenes/storm.js"></script>
+  <script src="js/scenes/ocean.js"></script>
+  <script src="js/scenes/snow.js"></script>
+  <script src="js/scenes/sakura.js"></script>
+  <script src="js/scenes/forest.js"></script>
+  <script src="js/scenes/fireflies.js"></script>
+  <script src="js/scenes/boids.js"></script>
+  <script src="js/scenes/fire.js"></script>
+  <script src="js/scenes/matrix.js"></script>
+  <script src="js/scenes/dna.js"></script>
+  <script src="js/scenes/metaballs.js"></script>
+  <script src="js/scenes/kaleidoscope.js"></script>
+  <script src="js/scenes/harmonograph.js"></script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

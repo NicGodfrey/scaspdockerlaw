@@ -1,0 +1,468 @@
+/* ============================================================
+ * 粒子宇宙 Particle Universe — 界面样式
+ * 深色玻璃拟态 UI,叠加在全屏画布之上
+ * ============================================================ */
+
+:root {
+  --panel-bg: rgba(14, 16, 28, 0.55);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --text-main: rgba(240, 244, 255, 0.94);
+  --text-dim: rgba(200, 208, 230, 0.55);
+  --accent: #7fd4ff;
+  --blur: 14px;
+  --font-stack: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: var(--font-stack);
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: block;
+  cursor: crosshair;
+}
+
+/* ------------------------------------------------------------
+ * UI 根容器:自身不拦截事件,交互元素单独开启
+ * ------------------------------------------------------------ */
+#ui-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  color: var(--text-main);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#ui-root button {
+  pointer-events: auto;
+  font-family: inherit;
+}
+
+/* 空闲时淡出全部界面 */
+#ui-root > * {
+  transition: opacity 0.6s ease;
+}
+
+#ui-root.pu-idle > * {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------
+ * 标题
+ * ------------------------------------------------------------ */
+.pu-title {
+  position: absolute;
+  top: 22px;
+  left: 26px;
+  line-height: 1.25;
+}
+
+.pu-title h1 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+.pu-title-en {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ------------------------------------------------------------
+ * HUD 统计
+ * ------------------------------------------------------------ */
+.pu-stats {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  padding: 6px 16px;
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+/* ------------------------------------------------------------
+ * 左下场景信息
+ * ------------------------------------------------------------ */
+.pu-scene-info {
+  position: absolute;
+  left: 26px;
+  bottom: 92px;
+  max-width: 46vw;
+}
+
+.pu-scene-name {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+}
+
+.pu-scene-name-en {
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.pu-scene-hint {
+  margin-top: 10px;
+  font-size: 13px;
+  color: rgba(215, 225, 245, 0.78);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+.pu-scene-hint::before {
+  content: "◈ ";
+  color: var(--accent);
+}
+
+/* 场景切换时的入场动画 */
+.pu-info-show .pu-scene-name,
+.pu-info-show .pu-scene-name-en,
+.pu-info-show .pu-scene-hint {
+  animation: pu-slide-in 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.pu-info-show .pu-scene-name-en {
+  animation-delay: 0.08s;
+}
+
+.pu-info-show .pu-scene-hint {
+  animation-delay: 0.16s;
+}
+
+@keyframes pu-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------
+ * 底部:进度点 + 控制栏
+ * ------------------------------------------------------------ */
+.pu-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pu-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.pu-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.pu-dot:hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(1.35);
+}
+
+.pu-dot.active {
+  background: var(--accent);
+  transform: scale(1.45);
+  box-shadow: 0 0 8px rgba(127, 212, 255, 0.8);
+}
+
+.pu-controls {
+  display: flex;
+  gap: 6px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 7px;
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.pu-btn {
+  min-width: 42px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+.pu-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pu-btn:active {
+  transform: scale(0.94);
+}
+
+.pu-btn.active {
+  background: rgba(127, 212, 255, 0.2);
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------
+ * 弹层通用(场景菜单 / 帮助)
+ * ------------------------------------------------------------ */
+.pu-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 3, 8, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: none;
+}
+
+.pu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.pu-menu-inner,
+.pu-help-inner {
+  width: min(720px, calc(100vw - 48px));
+  max-height: min(76vh, 640px);
+  overflow-y: auto;
+  background: rgba(12, 14, 26, 0.82);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 22px 24px 26px;
+  backdrop-filter: blur(calc(var(--blur) * 1.5));
+  -webkit-backdrop-filter: blur(calc(var(--blur) * 1.5));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.6);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.pu-overlay.open .pu-menu-inner,
+.pu-overlay.open .pu-help-inner {
+  transform: translateY(0) scale(1);
+}
+
+.pu-overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.pu-overlay-head h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.pu-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pu-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ------------------------------------------------------------
+ * 场景菜单卡片
+ * ------------------------------------------------------------ */
+.pu-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.pu-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.pu-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateY(-2px);
+}
+
+.pu-card.active {
+  border-color: rgba(127, 212, 255, 0.55);
+  background: rgba(127, 212, 255, 0.1);
+}
+
+.pu-card-icon {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(127, 212, 255, 0.16), rgba(170, 130, 255, 0.16));
+  font-size: 18px;
+}
+
+.pu-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pu-card-name {
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+.pu-card-name-en {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------
+ * 帮助面板
+ * ------------------------------------------------------------ */
+.pu-help-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pu-help-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: rgba(220, 228, 246, 0.85);
+}
+
+.pu-help-row kbd {
+  flex: 0 0 auto;
+  min-width: 86px;
+  text-align: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------
+ * 小屏适配
+ * ------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .pu-title {
+    top: 14px;
+    left: 16px;
+  }
+
+  .pu-title h1 {
+    font-size: 16px;
+    letter-spacing: 4px;
+  }
+
+  .pu-stats {
+    top: 14px;
+    right: 16px;
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+
+  .pu-scene-info {
+    left: 16px;
+    bottom: 96px;
+    max-width: 70vw;
+  }
+
+  .pu-scene-name {
+    font-size: 22px;
+  }
+
+  .pu-btn {
+    min-width: 36px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .pu-menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
