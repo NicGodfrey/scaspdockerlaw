@@ -5,7 +5,8 @@ from __future__ import annotations
 from .bible import Bible
 from .outline import Arc, Chapter
 
-PAYOFF_LABEL = {0: "小爽", 1: "中爽", 2: "大爽"}
+# 0 是铺垫/憋屈，不是小爽。小爽是写作层每章都要给的，大纲层只标中/大。
+PAYOFF_LABEL = {0: "铺垫", 1: "中爽", 2: "大爽"}
 
 
 def render_outline_md(bible: Bible, chapters: list[Chapter], arcs: list[Arc]) -> str:

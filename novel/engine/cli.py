@@ -117,6 +117,38 @@ def cmd_stats(args) -> int:
     return 0
 
 
+def cmd_prose(args) -> int:
+    from .prose import check_all
+
+    reports = check_all()
+    if not reports:
+        print("manuscript/ 下还没有 chapter-*.md")
+        return 2
+    fails = 0
+    for r in reports:
+        ratio = r.dialogue_chars / r.chars if r.chars else 0
+        mark = "✓" if r.ok else "✗"
+        print(f"{mark} {r.path.name}  字={r.chars}  对白={ratio:.0%}")
+        for issue in r.issues:
+            print(f"    {issue}")
+            fails += 1
+    print()
+    print("成稿校验通过" if fails == 0 else f"共 {fails} 处问题")
+    return 0 if fails == 0 else 1
+
+
+def cmd_cards(args) -> int:
+    bible = Bible.load()
+    chapters, _ = build(bible)
+    out = OUTLINE_DIR / "cards"
+    out.mkdir(parents=True, exist_ok=True)
+    for c in chapters:
+        path = out / f"chapter-{c.number:04d}.md"
+        path.write_text(render_chapter_card(bible, c) + "\n", encoding="utf-8")
+    print(f"已写出 {len(chapters)} 张写作卡 → {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="novel", description="《万古熔炉》大纲引擎")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -124,6 +156,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("build", help="生成大纲").set_defaults(fn=cmd_build)
     sub.add_parser("check", help="规范校验").set_defaults(fn=cmd_check)
     sub.add_parser("stats", help="统计概览").set_defaults(fn=cmd_stats)
+    sub.add_parser("prose", help="校验已写成的正文").set_defaults(fn=cmd_prose)
+    sub.add_parser("cards", help="写出全部 1000 张写作卡").set_defaults(fn=cmd_cards)
 
     c = sub.add_parser("card", help="打印单章写作卡")
     c.add_argument("chapter", type=int)
